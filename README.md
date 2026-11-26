@@ -1,6 +1,7 @@
 [![Published on Vaadin Directory](https://img.shields.io/badge/Vaadin%20Directory-published-00b4f0.svg)](https://vaadin.com/directory/component/app-layout-addon)
 [![Stars on vaadin.com/directory](https://img.shields.io/vaadin-directory/star/app-layout-addon.svg)](https://vaadin.com/directory/component/app-layout-addon)
 [![Build Status](https://jenkins.flowingcode.com/job/AppLayout-5.x-addon/badge/icon)](https://jenkins.flowingcode.com/job/AppLayout-5.x-addon)
+[![Vaadin Directory](https://img.shields.io/vaadin-directory/v/app-layout-addon)](https://vaadin.com/directory/component/app-layout-addon)
 [![Javadoc](https://img.shields.io/badge/javadoc-00b4f0)](https://javadoc.flowingcode.com/artifact/com.flowingcode.addons.applayout/app-layout-addon)
 
 # App Layout Add-on
@@ -17,19 +18,46 @@ This addon is particularly useful if you want to create a new application with s
 * Menu separator with optional label.
 * Support for left, middle and right click listeners.
 * Menu items accept arbitrary content (such as checkboxes, or buttons)
+* Can be used as a router layout, with menu items that navigate to views
+* Fixed or revealing header, and swipe to open the drawer
+* Persistent drawer, below the header or aligned to the right
+* Icons from an iconset name or from an icon factory (such as Font Awesome)
 
 ## Versions
 
 * 4.x Compatible with Vaadin 14-22
 * 5.x Compatible with Vaadin 23
+* 6.x Compatible with Vaadin 24-25
 
 ## Online demo
 
-[Online demo here](http://addonsv14.flowingcode.com/applayout)
+[Online demo here](https://addonsv25.flowingcode.com/applayout)
 
 ## Download release
 
 [Available in Vaadin Directory](https://vaadin.com/directory/component/app-layout-addon)
+
+### Maven install
+
+Add the following dependencies in your pom.xml file:
+
+```xml
+<dependency>
+   <groupId>com.flowingcode.addons.applayout</groupId>
+   <artifactId>app-layout-addon</artifactId>
+   <version>X.Y.Z</version>
+</dependency>
+```
+<!-- the above dependency should be updated with latest released version information -->
+
+```xml
+<repository>
+   <id>vaadin-addons</id>
+   <url>https://maven.vaadin.com/vaadin-addons</url>
+</repository>
+```
+
+For SNAPSHOT versions see [here](https://maven.flowingcode.com/snapshots/).
 
 ## Building and running demo
 
@@ -87,39 +115,40 @@ AppLayout is written by Flowing Code S.A.
 ## Getting started
 
 Creating the AppLayout:
-```
-AppLayout app =new AppLayout("AppLayout Addon for Vaadin 10 Demo");
+```java
+AppLayout app = new AppLayout("AppLayout Addon for Vaadin 10 Demo");
 ```
 Adding menu items with sub-menus & icons:
-```
+```java
 app.setMenuItems(new MenuItem("Say hello", "star", () -> showContent("Hello!")),
     new MenuItem("About", "cloud", () -> showContent("About")),
-    new MenuItem("SubMenu").setIcon("build").add( 
-        new MenuItem("Hello Again", "inbox",()->showContent("Hello Again!")),
-        new MenuItem("And Again",()->showContent("And Again!")),
+    new MenuItem("SubMenu").setIcon("build").add(
+        new MenuItem("Hello Again", "inbox", () -> showContent("Hello Again!")),
+        new MenuItem("And Again", () -> showContent("And Again!")),
         new MenuItem("SubMenu").add(
-            new MenuItem("Hello Again",()->showContent("Hello Again!")),
-	    new MenuItem("And Again",()->showContent("And Again!"))
+            new MenuItem("Hello Again", () -> showContent("Hello Again!")),
+            new MenuItem("And Again", () -> showContent("And Again!"))
         )
     )
 );
 ```
 Toolbar icons:
-```
+```java
 app.setToolbarIconButtons(
-    new ToolbarIconButton("Delete", "delete", ()->Notification.show("Delete action")),
-    new ToolbarIconButton("Search", "search", ()->Notification.show("Search action")),
-    new ToolbarIconButton("Close", "close", ()->Notification.show("Close action"))
+    new ToolbarIconButton("Delete", "delete", () -> Notification.show("Delete action")),
+    new ToolbarIconButton("Search", "search", () -> Notification.show("Search action")),
+    new ToolbarIconButton("Close", "close", () -> Notification.show("Close action"))
 );
 ```
 
 ## Special configuration when using Spring
 
-By default, Vaadin Flow only includes ```com/vaadin/flow/component``` to be always scanned for UI components and views. For this reason, the add-on might need to be allowed in order to display correctly. 
+By default, Vaadin Flow only includes `com/vaadin/flow/component` to be always scanned for UI components and views. For this reason, the add-on might need to be allowed in order to display correctly. 
 
-To do so, just add ```com.flowingcode``` to the ```vaadin.allowed-packages``` property in ```src/main/resources/application.properties```, like:
+To do so, just add `com.flowingcode` to the `vaadin.allowed-packages` property in `src/main/resources/application.properties`, like:
 
-```vaadin.allowed-packages = com.vaadin,org.vaadin,dev.hilla,com.flowingcode```
+```
+vaadin.allowed-packages = com.vaadin,org.vaadin,dev.hilla,com.flowingcode
+```
  
 More information on Spring scanning configuration [here](https://vaadin.com/docs/latest/integrations/spring/configuration/#configure-the-scanning-of-packages).
-
