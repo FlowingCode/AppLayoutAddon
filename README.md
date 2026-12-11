@@ -1,6 +1,6 @@
 [![Published on Vaadin Directory](https://img.shields.io/badge/Vaadin%20Directory-published-00b4f0.svg)](https://vaadin.com/directory/component/app-layout-addon)
 [![Stars on vaadin.com/directory](https://img.shields.io/vaadin-directory/star/app-layout-addon.svg)](https://vaadin.com/directory/component/app-layout-addon)
-[![Build Status](https://jenkins.flowingcode.com/job/AppLayout-5.x-addon/badge/icon)](https://jenkins.flowingcode.com/job/AppLayout-5.x-addon)
+[![Build Status](https://github.com/FlowingCode/AppLayoutAddon/actions/workflows/maven.yml/badge.svg)](https://github.com/FlowingCode/AppLayoutAddon/actions/workflows/maven.yml)
 [![Vaadin Directory](https://img.shields.io/vaadin-directory/v/app-layout-addon)](https://vaadin.com/directory/component/app-layout-addon)
 [![Javadoc](https://img.shields.io/badge/javadoc-00b4f0)](https://javadoc.flowingcode.com/artifact/com.flowingcode.addons.applayout/app-layout-addon)
 
@@ -57,7 +57,7 @@ Add the following dependencies in your pom.xml file:
 </repository>
 ```
 
-For SNAPSHOT versions see [here](https://maven.flowingcode.com/snapshots/).
+SNAPSHOT versions are published to [GitHub Packages](https://github.com/FlowingCode/AppLayoutAddon/packages) (`https://maven.pkg.github.com/FlowingCode/AppLayoutAddon`), which requires authenticating with a GitHub token that has the `read:packages` scope.
 
 ## Building and running demo
 
