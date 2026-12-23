@@ -1,1 +1,0 @@
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.flowingcode.addons.applayout.listener.HillaAutoConfiguration
